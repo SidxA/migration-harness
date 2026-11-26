@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")/.."
+ROOT=$PWD
+BENCH=$(realpath "${BENCH:-../RepoTransBench}")
+REPEATS=${REPEATS:-1}
+VERSION=${VERSION:-v0}
+EFFORT=${EFFORT:-low}
+CONCURRENCY=${CONCURRENCY:-1}
+PYTHON=${PYTHON:-python3}
+HARBOR=${HARBOR:-$ROOT/.venv/bin/harbor}
+[[ $REPEATS =~ ^[1-9][0-9]*$ ]]
+[[ $VERSION =~ ^v[0-3]$ ]] || { echo "VERSION must be v0, v1, v2 or v3" >&2; exit 2; }
+[[ $EFFORT =~ ^(low|medium|high)$ && $CONCURRENCY =~ ^[1-9][0-9]*$ ]] || {
+    echo "EFFORT must be low, medium or high; CONCURRENCY must be a positive integer" >&2; exit 2;
+}
+export PYTHONPATH="$ROOT/harness:$ROOT/harness/common:$ROOT/tasks"
+if [[ ${DRY_RUN:-0} == 1 ]]; then
+    # Compose the harness, generate the tasks and the schedule into a temporary directory; no auth, Docker or trials.
+    DRY=$(mktemp -d)
+    trap 'rm -rf "$DRY"' EXIT
+    "$PYTHON" harness/compose.py "$DRY/composed" >/dev/null
+    TASK_ARGS=()
+    if (( $# )); then TASK_ARGS=(--repos "$@"); fi
+    "$PYTHON" tasks/generate.py --bench "$BENCH" --out "$DRY/tasks" --prebuilt "${TASK_ARGS[@]}" >/dev/null
+    EFFORT=$EFFORT CONCURRENCY=$CONCURRENCY "$PYTHON" eval/schedule.py "$DRY" "$REPEATS"
+    echo "DRY_RUN $VERSION: $(cd "$DRY/composed/$VERSION" && find . -type f | sort | tr '\n' ' ')"
+    echo "DRY_RUN $VERSION: $(ls "$DRY/tasks" | wc -l) tasks, $("$PYTHON" -c "import json,sys; d=json.load(open(sys.argv[1])); print(len(d['repos']) * d['repeats'])" "$DRY/schedule.json") scheduled attempts; no trials started"
+    exit 0
+fi
+test -x "$HARBOR"
+unset OPENAI_API_KEY CODEX_API_KEY CLAUDE_CODE_OAUTH_TOKEN ANTHROPIC_API_KEY OPENROUTER_API_KEY
+# Codex subscription login: a dedicated auth.json copy, uploaded per trial, refreshed tokens written back.
+: "${CODEX_AUTH_FILE:?Set CODEX_AUTH_FILE to a dedicated private Codex auth copy}"
+CODEX_AUTH_JSON_PATH=$(realpath "$CODEX_AUTH_FILE")
+[[ -f $CODEX_AUTH_JSON_PATH && -O $CODEX_AUTH_JSON_PATH ]]
+[[ $CODEX_AUTH_JSON_PATH != "$(realpath -m ~/.codex/auth.json)" ]]
+[[ $(stat -c %a "$CODEX_AUTH_JSON_PATH") == 600 ]]
+export CODEX_AUTH_JSON_PATH
+AUTH_MODE=file
+MODEL_ARG=openai/gpt-6-luna
+export AUTH_MODE MODEL_ARG EFFORT CONCURRENCY
+mkdir -p runs
+exec 9>runs/host.lock
+flock -n 9 || { echo "An evaluation is already running in this checkout" >&2; exit 1; }
+exec 8>"$CODEX_AUTH_JSON_PATH.lock"
+flock -n 8 || { echo "The designated auth file is already in use" >&2; exit 1; }
+if [[ $("$HARBOR" --version) != *0.27.0* ]]; then
+    echo "Harbor 0.27.0 is required" >&2
+    exit 1
+fi
+docker info --format '{{.ServerVersion}}' >/dev/null
+RUN=$(mktemp -d "$ROOT/runs/$VERSION.XXXXXXXX")
+mkdir "$RUN/logs"
+echo "Run directory $RUN"
+"$PYTHON" harness/compose.py "$RUN/composed"
+HARNESS="$RUN/composed/$VERSION"
+CODEX_CONFIG="$HARNESS/codex_config.toml"
+BASE=$("$PYTHON" -c 'import generate; print(generate.BASE_IMAGE)')
+AGENT_IMAGE=$("$PYTHON" -c 'import generate; print(generate.AGENT_IMAGE)')
+if ! docker image inspect "$BASE" >/dev/null 2>&1; then
+    "$PYTHON" tasks/generate.py --write-base "$RUN/base-build"
+    docker build -t "$BASE" "$RUN/base-build"
+fi
+if ! docker image inspect "$AGENT_IMAGE" >/dev/null 2>&1; then
+    bash eval/build_codex_image.sh "$BASE" "$AGENT_IMAGE" "$RUN/codex-build"
+fi
+TASK_ARGS=()
+if (( $# )); then TASK_ARGS=(--repos "$@"); fi
+"$PYTHON" tasks/generate.py --bench "$BENCH" --out "$RUN/tasks" --prebuilt "${TASK_ARGS[@]}"
+"$PYTHON" eval/schedule.py "$RUN" "$REPEATS"
+if ! "$PYTHON" eval/build_task_images.py --tasks "$RUN/tasks"; then
+    "$PYTHON" eval/collect.py "$RUN"
+    exit 1
+fi
+docker image inspect --format '{{.Id}}' "$BASE" "$AGENT_IMAGE" > "$RUN/base-image-ids.txt"
+printf 'auth_mode=%s\nmodel=%s\n' "$AUTH_MODE" "$MODEL_ARG" > "$RUN/auth-mode.txt"
+INPUTS=("$HARNESS/AGENTS.md" "$CODEX_CONFIG" harness/common/harness_agent.py harness/common/exclusions.py harness/common/feedback.py "$RUN/auth-mode.txt")
+if [[ -f $HARNESS/gate.json ]]; then INPUTS+=("$HARNESS/gate.json"); fi
+if [[ -d $HARNESS/.check ]]; then
+    mapfile -t CHECK_FILES < <(find "$HARNESS/.check" -type f ! -path '*/__pycache__/*' | sort)
+    INPUTS+=("${CHECK_FILES[@]}")
+fi
+sha256sum "${INPUTS[@]}" tasks/repos.json eval/test-requirements.lock > "$RUN/input-sha256.txt"
+STATUS=0
+"$HARBOR" run -p "$RUN/tasks" -e docker -a common.harness_agent:HarnessCodex \
+    --ak harness_dir="$HARNESS" --ak config="$CODEX_CONFIG" \
+    --ak version=0.171.0 --ak reasoning_effort="$EFFORT" \
+    --ak time_budget_s=824 -m "$MODEL_ARG" -k "$REPEATS" -n "$CONCURRENCY" \
+    -o "$RUN/jobs" --job-name baseline -y \
+    >"$RUN/logs/harbor.log" 2>&1 || STATUS=$?
+"$PYTHON" eval/collect.py "$RUN"
+exit "$STATUS"

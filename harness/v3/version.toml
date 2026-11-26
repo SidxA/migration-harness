@@ -1,0 +1,4 @@
+extends = ["v2"]
+# AGENTS.md: v2's text with the self-check checklist inserted before the completion-check instruction (a replace,
+# because compose would otherwise append it after that instruction).
+replace = ["AGENTS.md", "gate.json", ".check/completion.py"]

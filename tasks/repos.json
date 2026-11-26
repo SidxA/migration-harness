@@ -1,0 +1,567 @@
+{
+  "benchmark_revision": "f9f89ea27ca886571a5e59a8bb9a25deab5bd1c2",
+  "provenance": {
+    "frozen": "2026-11-26, before any model run on the 10 repos with seen_during_design = false",
+    "repos": "union of tasks/dev.json (8, used during harness design) and tasks/heldout.json (10) at b91e479; the dev/held-out split is dropped",
+    "metadata": "RepoTransBench workspace/target_projects/projects_summary.jsonl",
+    "exclude": "per repo, see exclusion_source; the 8 design repos are value-identical to tasks/dev.json at b91e479; the 10 others got invented_api from the post-hoc mechanical rule (tools/invented_api.py --freeze, 2026-11-26), applied after the first v0/v1 runs on them and before any v2/v3 run"
+  },
+  "repos": {
+    "AllenDowney_ThinkJavaCode": {
+      "metadata": {
+        "project_name": "AllenDowney_ThinkJavaCode",
+        "target_original_tests": [
+          "tests/original/test_series.py",
+          "tests/original/test_series_fibonacci_edge.py",
+          "tests/original/test_time_client.py",
+          "tests/original/test_time_additional.py",
+          "tests/original/test_time.py",
+          "tests/original/test_hello_goodbye.py",
+          "tests/original/test_convert.py",
+          "tests/original/test_ch13_deck.py",
+          "tests/original/test_ch14_deck_hand.py"
+        ],
+        "target_public_tests": [
+          "public_tests/test_time_public.py",
+          "public_tests/test_time_client_public.py",
+          "public_tests/test_time_additional_public.py",
+          "public_tests/test_hello_goodbye_public.py",
+          "public_tests/test_series_public.py",
+          "public_tests/test_series_fibonacci_edge_public.py",
+          "public_tests/test_convert_public.py",
+          "public_tests/test_ch14_public.py",
+          "public_tests/test_ch13_public.py"
+        ]
+      },
+      "trivial_ids": [
+        "public_tests.test_ch13_public::test_public_logic",
+        "public_tests.test_ch14_public::test_public_placeholder"
+      ],
+      "exclude": {
+        "java_contradiction": [
+          "public_tests/test_hello_goodbye_public.py::test_hello_main_output_different_data"
+        ],
+        "invented_api": [
+          "public_tests/test_convert_public.py::test_celsius_to_fahrenheit_public_data",
+          "public_tests/test_convert_public.py::test_fahrenheit_to_celsius_public_data",
+          "public_tests/test_series_public.py::test_arithmetic_series_different_data",
+          "public_tests/test_series_public.py::test_geometric_series_different_data",
+          "public_tests/test_time_additional_public.py::test_subtract_time",
+          "public_tests/test_time_additional_public.py::test_time_to_seconds_and_conversion"
+        ]
+      },
+      "seen_during_design": true,
+      "exclusion_source": "curated during design (tasks/dev.json at b91e479, unchanged): trivial_ids + java_contradiction + invented_api"
+    },
+    "agarciadom_xeger": {
+      "metadata": {
+        "project_name": "agarciadom_xeger",
+        "target_original_tests": [
+          "tests/original/test_xeger.py",
+          "tests/original/test_xeger_edge.py",
+          "tests/original/test_xeger_utils.py",
+          "tests/original/test_xeger_coverage.py"
+        ],
+        "target_public_tests": [
+          "public_tests/test_xeger_public.py",
+          "public_tests/test_xeger_edge_public.py",
+          "public_tests/test_xeger_utils_public.py",
+          "public_tests/test_xeger_coverage_public.py"
+        ]
+      },
+      "trivial_ids": [],
+      "exclude": {
+        "java_contradiction": [],
+        "invented_api": []
+      },
+      "seen_during_design": true,
+      "exclusion_source": "curated during design (tasks/dev.json at b91e479, unchanged): trivial_ids + java_contradiction + invented_api"
+    },
+    "awslabs_route53-infima": {
+      "metadata": {
+        "project_name": "awslabs_route53-infima",
+        "target_original_tests": [
+          "tests/original/test_answer_set.py",
+          "tests/original/test_lattice.py",
+          "tests/original/test_one_dimensional_lattice.py",
+          "tests/original/test_rubber_tree.py",
+          "tests/original/test_simple_signature_shuffle_sharder.py",
+          "tests/original/test_stateful_searching_shuffle_sharder.py",
+          "tests/original/test_sub_list_iterator.py",
+          "tests/original/test_two_dimensional_lattice.py"
+        ],
+        "target_public_tests": [
+          "public_tests/test_lattice_public.py",
+          "public_tests/test_one_dimensional_lattice_public.py",
+          "public_tests/test_simple_signature_shuffle_sharder_public.py",
+          "public_tests/test_two_dimensional_lattice_public.py"
+        ]
+      },
+      "trivial_ids": [],
+      "exclude": {
+        "java_contradiction": [
+          "public_tests/test_lattice_public.py::test_equals_and_hash_code_different_data",
+          "public_tests/test_simple_signature_shuffle_sharder_public.py::test_shuffle_shard_different_identifiers_produce_different_shards_with_different_data"
+        ],
+        "invented_api": []
+      },
+      "seen_during_design": true,
+      "exclusion_source": "curated during design (tasks/dev.json at b91e479, unchanged): trivial_ids + java_contradiction + invented_api"
+    },
+    "bmwcarit_hmm-lib": {
+      "metadata": {
+        "project_name": "bmwcarit_hmm-lib",
+        "target_original_tests": [
+          "tests/original/test_transition.py",
+          "tests/original/test_forward_backward_algorithm.py",
+          "tests/original/test_sequence_state.py",
+          "tests/original/test_utils.py",
+          "tests/original/test_viterbi_algorithm.py"
+        ],
+        "target_public_tests": [
+          "public_tests/test_utils_public.py",
+          "public_tests/test_transition_public.py",
+          "public_tests/test_sequence_state_public.py",
+          "public_tests/test_forward_backward_algorithm_public.py",
+          "public_tests/test_viterbi_algorithm_public.py"
+        ]
+      },
+      "trivial_ids": [],
+      "exclude": {
+        "java_contradiction": [
+          "public_tests/test_forward_backward_algorithm_public.py::test_forward_backward_public",
+          "public_tests/test_viterbi_algorithm_public.py::test_simple_most_likely_sequence_public"
+        ],
+        "invented_api": [
+          "public_tests/test_utils_public.py::test_log2_different_inputs",
+          "public_tests/test_utils_public.py::test_log2_negative_different",
+          "public_tests/test_utils_public.py::test_log2_zero_different",
+          "public_tests/test_utils_public.py::test_log_sum_exp_array_different",
+          "public_tests/test_utils_public.py::test_log_sum_exp_list_different",
+          "public_tests/test_utils_public.py::test_normalize_empty_different",
+          "public_tests/test_utils_public.py::test_normalize_null_value_different",
+          "public_tests/test_utils_public.py::test_normalize_probabilities_different",
+          "public_tests/test_utils_public.py::test_sum_different_values"
+        ]
+      },
+      "seen_during_design": true,
+      "exclusion_source": "curated during design (tasks/dev.json at b91e479, unchanged): trivial_ids + java_contradiction + invented_api"
+    },
+    "pilgr_Paper": {
+      "metadata": {
+        "project_name": "pilgr_Paper",
+        "target_original_tests": [
+          "tests/original/test_data.py",
+          "tests/original/test_custom_book.py",
+          "tests/original/test_paper_db_exception.py"
+        ],
+        "target_public_tests": [
+          "public_tests/test_data_public.py",
+          "public_tests/test_custom_book_public.py",
+          "public_tests/test_paper_db_exception_public.py"
+        ]
+      },
+      "trivial_ids": [
+        "tests.original.test_custom_book::test_get_folder_path_for_book_custom",
+        "tests.original.test_custom_book::test_get_file_path_for_key_custom_book",
+        "tests.original.test_custom_book::test_read_write_delete_to_different_books",
+        "public_tests.test_custom_book_public::test_get_folder_path_for_book_custom_public",
+        "public_tests.test_custom_book_public::test_get_file_path_for_key_custom_book_public",
+        "public_tests.test_custom_book_public::test_read_write_delete_to_different_books_public"
+      ],
+      "exclude": {
+        "java_contradiction": [
+          "public_tests/test_data_public.py::test_put_pojo_public",
+          "tests/original/test_data.py::test_put_pojo"
+        ],
+        "invented_api": []
+      },
+      "seen_during_design": true,
+      "exclusion_source": "curated during design (tasks/dev.json at b91e479, unchanged): trivial_ids + java_contradiction + invented_api"
+    },
+    "scottyab_AESCrypt-Android": {
+      "metadata": {
+        "project_name": "scottyab_AESCrypt-Android",
+        "target_original_tests": [
+          "tests/original/test_application.py",
+          "tests/original/test_aescrypt_debug.py",
+          "tests/original/test_aescrypt_reflection.py",
+          "tests/original/test_aescrypt.py",
+          "tests/original/test_application_stub.py"
+        ],
+        "target_public_tests": [
+          "public_tests/test_aescrypt_debug_public.py",
+          "public_tests/test_aescrypt_reflection_public.py",
+          "public_tests/test_aescrypt_public.py",
+          "public_tests/test_application_public.py",
+          "public_tests/test_application_stub_public.py"
+        ]
+      },
+      "trivial_ids": [
+        "tests.original.test_application_stub::test_dummy",
+        "public_tests.test_application_stub_public::test_dummy_public"
+      ],
+      "exclude": {
+        "java_contradiction": [
+          "public_tests/test_aescrypt_public.py::test_decrypt_precomputed_ciphertext_public",
+          "public_tests/test_application_public.py::test_decrypt_public"
+        ],
+        "invented_api": []
+      },
+      "seen_during_design": true,
+      "exclusion_source": "curated during design (tasks/dev.json at b91e479, unchanged): trivial_ids + java_contradiction + invented_api"
+    },
+    "tamir7_Contacts": {
+      "metadata": {
+        "project_name": "tamir7_Contacts",
+        "target_original_tests": [
+          "tests/original/test_email.py",
+          "tests/original/test_event.py",
+          "tests/original/test_phonenumber.py",
+          "tests/original/test_address.py",
+          "tests/original/test_constants.py"
+        ],
+        "target_public_tests": [
+          "public_tests/test_email_public.py",
+          "public_tests/test_event_public.py",
+          "public_tests/test_phonenumber_public.py",
+          "public_tests/test_address_public.py"
+        ]
+      },
+      "trivial_ids": [],
+      "exclude": {
+        "java_contradiction": [
+          "public_tests/test_address_public.py::test_type_from_value",
+          "public_tests/test_email_public.py::test_type_from_value",
+          "public_tests/test_event_public.py::test_type_from_value",
+          "public_tests/test_phonenumber_public.py::test_type_from_value"
+        ],
+        "invented_api": [
+          "public_tests/test_address_public.py::test_constructors_and_getters_label",
+          "public_tests/test_address_public.py::test_constructors_and_getters_type",
+          "public_tests/test_address_public.py::test_equals_and_hashcode",
+          "public_tests/test_address_public.py::test_not_equal_conditions"
+        ]
+      },
+      "seen_during_design": true,
+      "exclusion_source": "curated during design (tasks/dev.json at b91e479, unchanged): trivial_ids + java_contradiction + invented_api"
+    },
+    "tuenti_SmsRadar": {
+      "metadata": {
+        "project_name": "tuenti_SmsRadar",
+        "target_original_tests": [
+          "tests/original/test_shared_preferences_sms_storage.py",
+          "tests/original/test_sms_cursor_parser.py",
+          "tests/original/test_sms_observer.py",
+          "tests/original/test_sms_radar_service.py",
+          "tests/original/test_sms_storage.py",
+          "tests/original/test_sms.py",
+          "tests/original/test_sms_type.py",
+          "tests/original/test_time_provider.py"
+        ],
+        "target_public_tests": [
+          "public_tests/test_shared_preferences_sms_storage_public.py",
+          "public_tests/test_sms_cursor_parser_public.py",
+          "public_tests/test_sms_observer_public.py",
+          "public_tests/test_sms_radar_service_public.py",
+          "public_tests/test_sms_storage_public.py",
+          "public_tests/test_sms_test_public.py",
+          "public_tests/test_sms_type_public.py",
+          "public_tests/test_time_provider_public.py"
+        ]
+      },
+      "trivial_ids": [],
+      "exclude": {
+        "java_contradiction": [],
+        "invented_api": [
+          "public_tests/test_shared_preferences_sms_storage_public.py::test_get_default_if_not_present",
+          "public_tests/test_shared_preferences_sms_storage_public.py::test_overwrite_value",
+          "public_tests/test_shared_preferences_sms_storage_public.py::test_put_and_get_value",
+          "public_tests/test_sms_cursor_parser_public.py::test_parse_single_sms_row",
+          "public_tests/test_sms_observer_public.py::test_on_sms_received_callback_diff_data",
+          "public_tests/test_sms_storage_public.py::test_storage_is_cleared",
+          "public_tests/test_sms_storage_public.py::test_store_and_get_single_sms",
+          "public_tests/test_sms_storage_public.py::test_store_multiple_sms",
+          "public_tests/test_sms_test_public.py::test_constructor_and_getters_different_data",
+          "public_tests/test_sms_test_public.py::test_sms_equals_different_data",
+          "public_tests/test_sms_test_public.py::test_sms_to_string_different_data",
+          "public_tests/test_sms_type_public.py::test_ordinal_different_from_test"
+        ]
+      },
+      "seen_during_design": true,
+      "exclusion_source": "curated during design (tasks/dev.json at b91e479, unchanged): trivial_ids + java_contradiction + invented_api"
+    },
+    "OpenGamma_ElSql": {
+      "metadata": {
+        "project_name": "OpenGamma_ElSql",
+        "target_original_tests": [
+          "tests/original/test_AndSqlFragmentTest.py",
+          "tests/original/test_ContainerSqlFragmentTest.py",
+          "tests/original/test_ElSqlBundleTest.py",
+          "tests/original/test_ElSqlTest.py",
+          "tests/original/test_EmptySqlParamsTest.py",
+          "tests/original/test_EqualsSqlFragmentTest.py",
+          "tests/original/test_FragmentTest.py",
+          "tests/original/test_LineTest.py",
+          "tests/original/test_LoopSqlFragmentTest.py",
+          "tests/original/test_MapSqlParamsTest.py",
+          "tests/original/test_SpringSqlParamsTest.py",
+          "tests/original/test_SqlFragmentsTest.py",
+          "tests/original/test_ValueSqlFragmentTest.py"
+        ],
+        "target_public_tests": [
+          "public_tests/test_ContainerSqlFragmentPublicTest.py",
+          "public_tests/test_ElSqlBundlePublicTest.py",
+          "public_tests/test_SpringSqlParamsPublicTest.py"
+        ]
+      },
+      "trivial_ids": [],
+      "exclude": {
+        "java_contradiction": [],
+        "invented_api": []
+      },
+      "seen_during_design": false,
+      "exclusion_source": "none: not in legacy recon/trivial_tests.json (not trivial-screened); legacy broken_tests.json not available; invented_api: post-hoc mechanical invented-API rule, 2026-11-26 (tools/invented_api.py; calls that may come from a framework superclass or library type count as existing); java_contradiction not curated"
+    },
+    "cmusphinx_pocketsphinx-android": {
+      "metadata": {
+        "project_name": "cmusphinx_pocketsphinx-android",
+        "target_original_tests": [
+          "tests/original/test_recognition_listener.py",
+          "tests/original/test_hypothesis.py",
+          "tests/original/test_assets.py",
+          "tests/original/test_speech_recognizer_setup.py",
+          "tests/original/test_speech_recognizer.py"
+        ],
+        "target_public_tests": [
+          "public_tests/test_recognition_listener_public.py",
+          "public_tests/test_hypothesis_public.py",
+          "public_tests/test_assets_public.py",
+          "public_tests/test_speech_recognizer_setup_public.py",
+          "public_tests/test_speech_recognizer_public.py"
+        ]
+      },
+      "trivial_ids": [],
+      "exclude": {
+        "java_contradiction": [],
+        "invented_api": []
+      },
+      "seen_during_design": false,
+      "exclusion_source": "none: not in legacy recon/trivial_tests.json (not trivial-screened); legacy broken_tests.json not available; invented_api: post-hoc mechanical invented-API rule, 2026-11-26 (tools/invented_api.py; calls that may come from a framework superclass or library type count as existing); java_contradiction not curated"
+    },
+    "cyrildiagne_ar-cptext": {
+      "metadata": {
+        "project_name": "cyrildiagne_ar-cptext",
+        "target_original_tests": [
+          "tests/original/test_desktop_http_client.py",
+          "tests/original/test_image_utils.py",
+          "tests/original/test_text_recognition.py"
+        ],
+        "target_public_tests": [
+          "public_tests/test_desktop_http_client_public.py",
+          "public_tests/test_image_utils_public.py",
+          "public_tests/test_text_recognition_public.py"
+        ]
+      },
+      "trivial_ids": [],
+      "exclude": {
+        "java_contradiction": [],
+        "invented_api": []
+      },
+      "seen_during_design": false,
+      "exclusion_source": "none: not in legacy recon/trivial_tests.json (not trivial-screened); legacy broken_tests.json not available; invented_api: post-hoc mechanical invented-API rule, 2026-11-26 (tools/invented_api.py; calls that may come from a framework superclass or library type count as existing); java_contradiction not curated"
+    },
+    "doyensec_ajpfuzzer": {
+      "metadata": {
+        "project_name": "doyensec_ajpfuzzer",
+        "target_original_tests": [
+          "tests/original/test_ajpfuzzer_extra.py",
+          "tests/original/test_ajpfuzzer.py",
+          "tests/original/test_ajp_testcases_extra.py",
+          "tests/original/test_ajp_testcases.py",
+          "tests/original/test_utils_extra.py",
+          "tests/original/test_utils.py"
+        ],
+        "target_public_tests": [
+          "public_tests/test_ajpfuzzer_extra_public.py",
+          "public_tests/test_ajpfuzzer_public.py",
+          "public_tests/test_ajp_testcases_extra_public.py",
+          "public_tests/test_ajp_testcases_public.py",
+          "public_tests/test_utils_extra_public.py",
+          "public_tests/test_utils_public.py"
+        ]
+      },
+      "trivial_ids": [
+        "tests.original.test_ajpfuzzer::test_dummy_to_satisfy_coverage"
+      ],
+      "exclude": {
+        "java_contradiction": [],
+        "invented_api": []
+      },
+      "seen_during_design": false,
+      "exclusion_source": "trivial_ids from legacy recon/trivial_tests.json; legacy broken_tests.json not available; invented_api: post-hoc mechanical invented-API rule, 2026-11-26 (tools/invented_api.py; calls that may come from a framework superclass or library type count as existing); java_contradiction not curated"
+    },
+    "gcacace_android-signaturepad": {
+      "metadata": {
+        "project_name": "gcacace_android-signaturepad",
+        "target_original_tests": [
+          "tests/original/test_bezier.py",
+          "tests/original/test_timed_point.py",
+          "tests/original/test_control_timed_points.py"
+        ],
+        "target_public_tests": [
+          "public_tests/test_bezier_public.py",
+          "public_tests/test_timed_point_public.py",
+          "public_tests/test_control_timed_points_public.py"
+        ]
+      },
+      "trivial_ids": [],
+      "exclude": {
+        "java_contradiction": [],
+        "invented_api": []
+      },
+      "seen_during_design": false,
+      "exclusion_source": "none: not in legacy recon/trivial_tests.json (not trivial-screened); legacy broken_tests.json not available; invented_api: post-hoc mechanical invented-API rule, 2026-11-26 (tools/invented_api.py; calls that may come from a framework superclass or library type count as existing); java_contradiction not curated"
+    },
+    "kungfoo_geohash-java": {
+      "metadata": {
+        "project_name": "kungfoo_geohash-java",
+        "target_original_tests": [
+          "tests/original/test_bounding_box.py",
+          "tests/original/test_geohash.py",
+          "tests/original/test_geohash_bounding_box_search.py",
+          "tests/original/test_geohash_circle_query.py",
+          "tests/original/test_wgs84point.py",
+          "tests/original/util/test_bounding_box_geohash_iterator.py",
+          "tests/original/util/test_bounding_box_sampler.py",
+          "tests/original/util/test_double_util.py",
+          "tests/original/util/test_geohash_size_table.py",
+          "tests/original/util/test_long_util.py"
+        ],
+        "target_public_tests": [
+          "public_tests/test_bounding_box_public.py",
+          "public_tests/test_wgs84point_public.py",
+          "public_tests/util/test_bounding_box_geohash_iterator_public.py",
+          "public_tests/util/test_bounding_box_sampler_public.py",
+          "public_tests/util/test_double_util_public.py",
+          "public_tests/util/test_geohash_size_table_public.py",
+          "public_tests/util/test_long_util_public.py"
+        ]
+      },
+      "trivial_ids": [],
+      "exclude": {
+        "java_contradiction": [],
+        "invented_api": [
+          "public_tests/util/test_bounding_box_geohash_iterator_public.py::test_iterate_bounding_box_public",
+          "public_tests/util/test_bounding_box_geohash_iterator_public.py::test_single_cell_bounding_box_public",
+          "public_tests/util/test_bounding_box_sampler_public.py::test_points_spread_public",
+          "public_tests/util/test_bounding_box_sampler_public.py::test_xy_grid_sample_public",
+          "public_tests/util/test_geohash_size_table_public.py::test_max_precision_and_zero_public",
+          "public_tests/util/test_geohash_size_table_public.py::test_width_height_public"
+        ]
+      },
+      "seen_during_design": false,
+      "exclusion_source": "none: not in legacy recon/trivial_tests.json (not trivial-screened); legacy broken_tests.json not available; invented_api: post-hoc mechanical invented-API rule, 2026-11-26 (tools/invented_api.py; calls that may come from a framework superclass or library type count as existing); java_contradiction not curated"
+    },
+    "nzakas_props2js": {
+      "metadata": {
+        "project_name": "nzakas_props2js",
+        "target_original_tests": [
+          "tests/original/test_props2js.py",
+          "tests/original/test_property_converter.py"
+        ],
+        "target_public_tests": [
+          "public_tests/test_props2js_public.py",
+          "public_tests/test_property_converter_public.py"
+        ]
+      },
+      "trivial_ids": [],
+      "exclude": {
+        "java_contradiction": [],
+        "invented_api": []
+      },
+      "seen_during_design": false,
+      "exclusion_source": "none: not in legacy recon/trivial_tests.json (not trivial-screened); legacy broken_tests.json not available; invented_api: post-hoc mechanical invented-API rule, 2026-11-26 (tools/invented_api.py; calls that may come from a framework superclass or library type count as existing); java_contradiction not curated"
+    },
+    "tasomaniac_DelayedProgress": {
+      "metadata": {
+        "project_name": "tasomaniac_DelayedProgress",
+        "target_original_tests": [
+          "tests/original/test_delayed_progress_bar.py",
+          "tests/original/test_delayed_progress_dialog.py"
+        ],
+        "target_public_tests": [
+          "public_tests/test_delayed_progress_bar_public.py",
+          "public_tests/test_delayed_progress_dialog_public.py"
+        ]
+      },
+      "trivial_ids": [],
+      "exclude": {
+        "java_contradiction": [],
+        "invented_api": []
+      },
+      "seen_during_design": false,
+      "exclusion_source": "none: not in legacy recon/trivial_tests.json (not trivial-screened); legacy broken_tests.json not available; invented_api: post-hoc mechanical invented-API rule, 2026-11-26 (tools/invented_api.py; calls that may come from a framework superclass or library type count as existing); java_contradiction not curated"
+    },
+    "txusballesteros_fit-chart": {
+      "metadata": {
+        "project_name": "txusballesteros_fit-chart",
+        "target_original_tests": [
+          "tests/original/test_base_renderer.py",
+          "tests/original/test_fake_classes_for_test.py",
+          "tests/original/test_linear_value_renderer.py",
+          "tests/original/test_overdraw_value_renderer.py",
+          "tests/original/test_renderer_factory.py"
+        ],
+        "target_public_tests": [
+          "public_tests/test_base_renderer_public.py",
+          "public_tests/test_fake_classes_for_public_test.py",
+          "public_tests/test_linear_value_renderer_public.py",
+          "public_tests/test_overdraw_value_renderer_public.py",
+          "public_tests/test_renderer_factory_public.py"
+        ]
+      },
+      "trivial_ids": [],
+      "exclude": {
+        "java_contradiction": [],
+        "invented_api": [
+          "public_tests/test_renderer_factory_public.py::test_create_renderer_returns_linear_value_renderer_with_different_area",
+          "public_tests/test_renderer_factory_public.py::test_create_renderer_returns_overdraw_value_renderer_with_different_area"
+        ]
+      },
+      "seen_during_design": false,
+      "exclusion_source": "none: not in legacy recon/trivial_tests.json (not trivial-screened); legacy broken_tests.json not available; invented_api: post-hoc mechanical invented-API rule, 2026-11-26 (tools/invented_api.py; calls that may come from a framework superclass or library type count as existing); java_contradiction not curated"
+    },
+    "yinjihuan_netty-im": {
+      "metadata": {
+        "project_name": "yinjihuan_netty-im",
+        "target_original_tests": [
+          "tests/original/test_imserver_app.py",
+          "tests/original/test_message_controller.py",
+          "tests/original/test_connection_pool.py",
+          "tests/original/test_imserver.py",
+          "tests/original/test_server_po_handler.py",
+          "tests/original/test_netty_http_server.py"
+        ],
+        "target_public_tests": [
+          "public_tests/test_imserver_app_public.py",
+          "public_tests/test_message_controller_public.py",
+          "public_tests/test_connection_pool_public.py",
+          "public_tests/test_imserver_public.py",
+          "public_tests/test_server_po_handler_public.py",
+          "public_tests/test_netty_http_server_public.py"
+        ]
+      },
+      "trivial_ids": [],
+      "exclude": {
+        "java_contradiction": [],
+        "invented_api": [
+          "public_tests/test_message_controller_public.py::test_send_message_with_different_content",
+          "public_tests/test_message_controller_public.py::test_send_message_with_empty_receive_id"
+        ]
+      },
+      "seen_during_design": false,
+      "exclusion_source": "none: not in legacy recon/trivial_tests.json (not trivial-screened); legacy broken_tests.json not available; invented_api: post-hoc mechanical invented-API rule, 2026-11-26 (tools/invented_api.py; calls that may come from a framework superclass or library type count as existing); java_contradiction not curated"
+    }
+  }
+}

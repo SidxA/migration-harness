@@ -1,0 +1,7 @@
+{
+  "cmd": "python3 /opt/rtb-check/completion.py",
+  "check_timeout_s": 60,
+  "max_rounds": 2,
+  "no_progress_rounds": 1,
+  "visible_exclusions": true
+}
